@@ -10,23 +10,29 @@ interface Props {
 }
 
 const FIAT_SRC = [
-    { code: "USD", flag: "🇺🇸", rate: "1" },
-    { code: "GBP", flag: "🇬🇧", rate: "1" },
-    { code: "EUR", flag: "🇪🇺", rate: "1" },
+    { code: "USD", flag: "🇺🇸" },
+    { code: "GBP", flag: "🇬🇧" },
+    { code: "EUR", flag: "🇪🇺" },
 ];
 
 const FIAT_DST = [
-    { code: "NGN", flag: "🇳🇬", name: "Nigerian Naira",     rate: "1,640" },
-    { code: "KES", flag: "🇰🇪", name: "Kenyan Shilling",    rate: "132"   },
-    { code: "GHS", flag: "🇬🇭", name: "Ghanaian Cedi",      rate: "12.5"  },
-    { code: "ZAR", flag: "🇿🇦", name: "South African Rand", rate: "19.2"  },
+    { code: "NGN", flag: "🇳🇬", name: "Nigerian Naira" },
+    { code: "KES", flag: "🇰🇪", name: "Kenyan Shilling" },
+    { code: "GHS", flag: "🇬🇭", name: "Ghanaian Cedi" },
+    { code: "ZAR", flag: "🇿🇦", name: "South African Rand" },
 ];
 
 const CRYPTO = [
-    { code: "USDC", flag: "🪙", name: "USD Coin", rate: "1" },
-    { code: "USDT", flag: "🪙", name: "Tether",   rate: "1" },
-    { code: "DAI",  flag: "🪙", name: "Dai",      rate: "1" },
+    { code: "USDC", flag: "🪙", name: "USD Coin" },
+    { code: "USDT", flag: "🪙", name: "Tether" },
+    { code: "DAI",  flag: "🪙", name: "Dai" },
 ];
+
+const RATES: Record<string, number> = {
+    USD: 1, GBP: 0.78, EUR: 0.92,
+    USDC: 1, USDT: 1, DAI: 1,
+    NGN: 1640, KES: 132, GHS: 12.5, ZAR: 19.2
+};
 
 const field: React.CSSProperties = {
     width: "100%",
@@ -264,7 +270,7 @@ export default function PaymentForm({ onCreated, activeType, onTypeChange }: Pro
                 </select>
                 {/* Rate hint */}
                 <p style={{ fontSize: "0.75rem", color: "#635BFF", marginTop: "0.375rem", fontWeight: 500 }}>
-                    1 {srcInfo.code} ≈ {destInfo.rate} {destInfo.code}
+                    1 {srcInfo.code} ≈ {((RATES[destInfo.code] || 1) / (RATES[srcInfo.code] || 1)).toLocaleString(undefined, { maximumFractionDigits: 2 })} {destInfo.code}
                 </p>
             </div>
 
